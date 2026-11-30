@@ -56,7 +56,7 @@ window.DAY = {
       h: 'Gunmen kill coal miners', p: 'Pulled off trucks; no claim yet.' },
     { id: 'bangla', r: 'sa', f: 'unrest', tag: 'BANGLADESH', fig: '2 DEAD', st: 'OFFICIAL', where: 'SHARIATPUR', lon: 90.3, lat: 23.2, src: 'Al Jazeera \u00b7 AFP',
       h: 'Clashes over Hasina\u2019s return vow', p: 'Awami League lockdown.' },
-    { id: 'ecuador', r: 'la', f: 'election', tag: 'ECUADOR', fig: 'RE-ELECTED', st: 'OFFICIAL', where: 'QUITO', lon: -78.5, lat: -0.2, src: 'CNE \u00b7 El Comercio',
+    { id: 'ecuador', r: 'la', f: 'election', tag: 'ECUADOR', fig: 'RE-ELECTED', st: 'CONFIRMED', where: 'QUITO', lon: -78.5, lat: -0.2, src: 'CNE \u00b7 El Comercio',
       h: 'Quito re-elects mayor Pabel Mu\u00f1oz', p: '39.8% in local polls; turnout 80%+.' },
     { id: 'storm', r: 'we', f: 'weather', tag: 'STORM ARGOS', fig: 'RED ALERT', st: 'OFFICIAL', where: 'ATHENS \u00b7 CYPRUS', lon: 23.7, lat: 37.98, src: 'Kathimerini',
       h: 'Gales and snow halt ferries', p: 'Hail floods Famagusta, Cyprus.' },

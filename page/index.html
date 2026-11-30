@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sunday 29 November 2026: the world's news on one page</title>
+<style>
+  /* A 1024 x 1024 front page built from data.js and art.js. Offline: Liberation / DejaVu fonts only. */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1024px; height: 1024px; overflow: hidden; }
+  body { background: #faf6ec; color: #121418; font-family: "Liberation Sans", "DejaVu Sans", sans-serif; position: relative; }
+  .band { position: absolute; left: 14px; width: 996px; }
+  :root { --eu: #1f5fbf; --me: #c0392b; --as: #d4810a; --af: #2e7d32; --am: #7b3fa0; --oc: #00838f; --wd: #555; --red: #b3261e; }
+  .eu { --c: var(--eu); } .me { --c: var(--me); } .as { --c: var(--as); } .af { --c: var(--af); } .am { --c: var(--am); } .oc { --c: var(--oc); } .wd { --c: var(--wd); }
+
+  .kick { top: 6px; height: 20px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; letter-spacing: 1.2px; border-bottom: 2px solid #121418; }
+  .kick .l { color: var(--red); }
+  .date { top: 26px; height: 88px; text-align: center; font-family: "Liberation Serif", serif; font-weight: 700; font-size: 84px; line-height: 86px; letter-spacing: -1.5px; white-space: nowrap; overflow: hidden; }
+  .deck { top: 114px; height: 24px; text-align: center; font-family: "Liberation Serif", serif; font-style: italic; font-weight: 700; font-size: 18.5px; line-height: 22px; border-top: 1px solid #121418; border-bottom: 1px solid #121418; white-space: nowrap; overflow: hidden; }
+
+  .nums { top: 142px; height: 52px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; }
+  .num { border-left: 5px solid var(--c); padding-left: 7px; overflow: hidden; }
+  .num .v { font-family: "Liberation Serif", serif; font-weight: 700; font-size: 29px; line-height: 28px; color: var(--c); white-space: nowrap; }
+  .num .v i { font-style: normal; font-family: "Liberation Sans", sans-serif; font-size: 9px; letter-spacing: .5px; color: #fff; background: var(--red); padding: 1px 4px; vertical-align: 7px; margin-left: 5px; }
+  .num .l { font-size: 10.3px; line-height: 11.5px; color: #2b2b2b; }
+
+  .regions { top: 198px; height: 19px; display: flex; gap: 2px; }
+  .regions div { background: var(--c); color: #fff; font-size: 11.5px; font-weight: 700; letter-spacing: .7px; text-align: center; line-height: 19px; white-space: nowrap; overflow: hidden; }
+
+  .leads { top: 222px; height: 258px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+  .lead { background: #fff; border: 1px solid #d6cbb3; border-top: 5px solid var(--c); position: relative; overflow: hidden; }
+  .lead svg { display: block; width: 100%; height: 118px; }
+  .lead .tag { position: absolute; left: 7px; top: 7px; background: var(--red); color: #fff; font-weight: 700; font-size: 20px; line-height: 24px; padding: 1px 8px; letter-spacing: .2px; box-shadow: 0 1px 2px rgba(0,0,0,.4); }
+  .lead .st { position: absolute; left: 0; top: 100px; background: #121418; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .6px; padding: 2px 6px; }
+  .lead .st.claim { background: #e65100; }
+  .lead .src { position: absolute; right: 0; top: 101px; background: rgba(255,255,255,.88); color: #333; font-size: 9.5px; padding: 1px 5px; }
+  .lead .where { font-size: 11px; font-weight: 700; color: var(--c); letter-spacing: .7px; margin: 5px 9px 0; white-space: nowrap; }
+  .lead h2 { font-family: "Liberation Serif", serif; font-size: 22px; line-height: 23px; margin: 2px 9px 0; }
+  .lead p { font-size: 12px; line-height: 14px; color: #2a2a2a; margin: 3px 9px 0; }
+
+  .cards { top: 487px; height: 250px; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: 1fr 1fr; gap: 8px; }
+  .card { background: #fff; border: 1px solid #d6cbb3; overflow: hidden; position: relative; }
+  .card .pic { position: relative; height: 46px; overflow: hidden; }
+  .card svg { display: block; width: 100%; height: 46px; }
+  .card .ct { position: absolute; left: 0; top: 0; background: var(--red); color: #fff; font-weight: 700; font-size: 14px; line-height: 18px; padding: 0 6px; letter-spacing: .2px; }
+  .card .cs { position: absolute; right: 0; bottom: 0; background: rgba(255,255,255,.88); color: #333; font-size: 8.5px; line-height: 11px; padding: 0 4px; }
+  .card .w { background: var(--c); color: #fff; font-size: 9.5px; font-weight: 700; letter-spacing: .4px; padding: 1px 5px; white-space: nowrap; overflow: hidden; }
+  .card h3 { font-family: "Liberation Serif", serif; font-size: 15.5px; line-height: 16px; margin: 3px 6px 0; }
+  .card p { font-size: 10.5px; line-height: 12px; color: #333; margin: 2px 6px 0; }
+
+  .low { top: 744px; height: 192px; }
+  .map { position: absolute; left: 0; top: 0; width: 312px; height: 192px; background: #17324f; }
+  .map .h { position: absolute; left: 6px; top: 3px; color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: .8px; }
+  .more { position: absolute; left: 322px; top: 0; width: 674px; height: 192px; overflow: hidden; }
+  .more .h { font-size: 11.5px; font-weight: 700; letter-spacing: 1.1px; border-bottom: 2px solid #121418; padding-bottom: 1px; }
+  .more ul { list-style: none; columns: 2; column-gap: 10px; margin-top: 3px; }
+  .map svg { display: block; }
+  .more li { font-size: 10.9px; line-height: 12.2px; height: 12.2px; white-space: nowrap; overflow: hidden; break-inside: avoid; }
+  .more li b { font-weight: 400; color: #666; }
+  .n { display: inline-block; min-width: 17px; height: 12px; border-radius: 6px; background: var(--c); color: #fff; font-size: 9.5px; font-weight: 700; text-align: center; line-height: 12px; margin-right: 3px; padding: 0 2px; vertical-align: top; }
+
+  .check { top: 941px; height: 66px; border: 2px solid #121418; background: #fff; display: flex; }
+  .check .t { width: 108px; background: #121418; color: #fff; font-weight: 700; font-size: 15px; line-height: 18px; padding: 8px 8px; letter-spacing: .5px; }
+  .check .b { flex: 1; padding: 5px 9px; font-size: 11.2px; line-height: 14.5px; }
+  .check .b strong { color: var(--red); }
+  .foot { top: 1009px; height: 13px; font-size: 9.5px; color: #555; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="band kick"><span class="l">THE WORLD IN ONE DAY</span><span id="kick"></span></div>
+<div class="band date" id="date"></div>
+<div class="band deck" id="deck"></div>
+<div class="band nums" id="nums"></div>
+<div class="band regions" id="regions"></div>
+<div class="band leads" id="leads"></div>
+<div class="band cards" id="cards"></div>
+<div class="band low">
+  <div class="map"><svg id="map" width="312" height="192"></svg><div class="h">WHERE IT HAPPENED &middot; pins match the numbers</div></div>
+  <div class="more"><div class="h" id="moreh"></div><ul id="briefs"></ul></div>
+</div>
+<div class="band check" id="check"></div>
+<div class="band foot"><span>Every story above happened, or was first reported, on Sunday 29 November 2026 (any time zone). Sources in brackets.</span><span>Drawn by hand in SVG &middot; no photographs</span></div>
+
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script src="world.js"></script>
+<script src="build.js"></script>
+</body>
+</html>

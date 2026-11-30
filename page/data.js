@@ -60,7 +60,7 @@ window.DAY = {
 
   // one-line briefs: text (source)
   briefs: [
-    { r: 'eu', lon: 37.6, lat: 55.75, t: 'Russia claims 1,017 Ukrainian drones downed', s: 'Al Jazeera' },
+    { r: 'eu', lon: 37.6, lat: 55.75, t: 'Russia claims 1,017 drones downed, a village taken', s: 'Al Jazeera' },
     { r: 'eu', lon: 35.1, lat: 47.8, t: 'Zaporizhzhia: girl, 14, saved; her mother killed', s: 'AP' },
     { r: 'eu', lon: 39.5, lat: 57.5, t: 'Kremlin: Europe is hindering peace efforts', s: 'Reuters' },
     { r: 'eu', lon: 19.8, lat: 41.3, t: 'Albania: 2nd day of clashes, PM told to go', s: 'Euronews' },
@@ -77,6 +77,7 @@ window.DAY = {
     { r: 'as', lon: 77.2, lat: 28.6, t: 'Modi\u2019s monthly radio talk targets drug abuse', s: 'The Hindu' },
     { r: 'as', lon: 139.7, lat: 35.7, t: 'Japan: \u00a530m donation claim hits PM Takaichi', s: 'Xinhua' },
     { r: 'as', lon: 116.0, lat: 5.9, t: 'Malaysia floods: 1,619 still in relief centres', s: 'Bernama' },
+    { r: 'as', lon: 88.5, lat: 17.0, t: 'Bay of Bengal low may become Cyclone Kani', s: 'IMD' },
     { r: 'af', lon: 33.5, lat: 11.5, t: 'Sudan: thousands flee fighting in Blue Nile', s: 'Sudan Tribune' },
     { r: 'af', lon: 45.3, lat: 2.05, t: 'Somalia starts polio drive for 1.4m children', s: 'Xinhua' },
     { r: 'af', lon: 32.6, lat: 0.3, t: 'Uganda: army chief rebukes his foreign minister', s: 'Capital FM' },
@@ -88,6 +89,16 @@ window.DAY = {
     { r: 'am', lon: -59.0, lat: -51.7, t: 'Argentina loses bid to stop Falklands oil drilling', s: 'Al Jazeera' },
     { r: 'oc', lon: 172.6, lat: -43.5, t: 'Cricket: NZ lead India by 243 after day 3', s: 'ICC' },
     { r: 'wd', lon: null, lat: null, t: 'Bitcoin near $60,000, down 22% in a month', s: 'Investing.com' },
+  ],
+
+  // reported times, UTC, each from the source named for that story
+  timeline: [
+    ['07:07', 'IRGC: 2 tankers hit'],
+    ['07:43', 'Zelensky\u2019s offer'],
+    ['11:00', 'Swiss polls close'],
+    ['15:47', 'Cygnus lifts off'],
+    ['19:00', 'Spain\u2019s polls close'],
+    ['20:32', '3rd tanker claimed'],
   ],
 
   check: {

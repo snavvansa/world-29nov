@@ -21,6 +21,8 @@
 
   $('regions').innerHTML = regionsUsed.filter((r) => r !== 'wd').map((r) => `<div class="${r}" style="flex:${counts[r] + 3}">${NAMES[r]} ${counts[r]}</div>`).join('');
 
+  $('tl').innerHTML = `<div class="k">29 NOV \u00b7 UTC</div>` + D.timeline.map((x) => `<span><b>${x[0]}</b>${esc(x[1])}</span>`).join('');
+
   $('leads').innerHTML = D.leads.map((s) => `<div class="lead ${s.r}">${window.ART[s.id]()}
       <div class="tag">${esc(s.tag)}</div><div class="st${/CLAIM/.test(s.status) ? ' claim' : ''}">${esc(s.status)}</div><div class="src">${esc(s.src)}</div>
       <div class="where"><span class="n ${s.r}">${s.no}</span>${esc(s.where)}</div>

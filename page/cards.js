@@ -87,5 +87,12 @@
     <path d="M108 38 q-4 -16 6 -24 q2 10 8 6 q2 10 -4 18 Z" fill="#555" opacity=".7"/>
     <g transform="translate(132,10)"><rect x="-10" y="-1.5" width="20" height="3" fill="#263238"/><rect x="-3" y="-3" width="6" height="6" fill="#263238"/></g>`);
 
+  // Ecuador: the Andes over Quito, a ballot going into a box in the flag's colours
+  C.ecuador = () => svg(`${bg('#81d4fa', '#e1f5fe')}
+    <path d="M40 62 L78 18 L96 36 L118 10 L160 62 Z" fill="#5d7a4a"/><path d="M112 17 L118 10 L124 18 L120 16 L116 19 Z" fill="#fff"/>
+    <rect x="104" y="36" width="44" height="26" fill="#ffdd00"/><rect x="104" y="49" width="44" height="7" fill="#034ea2"/><rect x="104" y="56" width="44" height="6" fill="#ed1c24"/>
+    <rect x="114" y="34" width="24" height="3" fill="#333"/>
+    <g transform="rotate(8 126 22)"><rect x="116" y="12" width="20" height="16" fill="#fff" stroke="#333"/><path d="M120 20 l3 3 l7 -7" stroke="#2e7d32" stroke-width="2" fill="none"/></g>`);
+
   window.CARDS = C;
 })();

@@ -1,44 +1,57 @@
-// Lays the page out from DAY (data.js), ART (art.js) and WORLD (world.js).
-// Story count, region bar and map pins are all computed from the same list, so they cannot disagree.
+// Lays the page out from DAY (data.js), ART (art.js, lead pictures), CARDS (cards.js) and WORLD (world.js).
+// Story count, region and field counts, the region bar and the map pins are all computed from the same list,
+// so the labels cannot disagree with the content.
 (function () {
   const D = window.DAY, $ = (id) => document.getElementById(id);
-  const NAMES = { eu: 'EUROPE', me: 'MIDDLE EAST', as: 'ASIA', af: 'AFRICA', am: 'AMERICAS', oc: 'OCEANIA', wd: 'MARKETS' };
+  const NAMES = {
+    we: 'W. EUROPE', ee: 'E. EUROPE', me: 'MIDDLE EAST', af: 'AFRICA', sa: 'S. ASIA', ea: 'E. ASIA',
+    se: 'SE ASIA', oc: 'OCEANIA', na: 'N. AMERICA', la: 'LATIN AM.', wd: 'WORLD',
+  };
+  const ST = { OFFICIAL: 'off', CONFIRMED: 'con', REPORTED: 'rep', CLAIM: 'clm' };
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const chip = (st) => `<i class="stc ${ST[st]}">${st}</i>`;
 
   // number every story in reading order: leads, cards, briefs
   const all = [...D.leads, ...D.cards, ...D.briefs];
   all.forEach((s, i) => { s.no = i + 1; });
   const counts = {};
   all.forEach((s) => { counts[s.r] = (counts[s.r] || 0) + 1; });
-  const regionsUsed = Object.keys(NAMES).filter((r) => counts[r]);
-  const places = regionsUsed.filter((r) => r !== 'wd').length;
+  const regionsUsed = Object.keys(NAMES).filter((r) => r !== 'wd' && counts[r]);
+  const fields = new Set(all.map((s) => s.f)).size;
+  const drawings = D.leads.length + D.cards.length;
 
-  $('kick').textContent = `${all.length} STORIES \u00b7 ${places} REGIONS \u00b7 EVERY ONE DATED 29 NOV 2026`;
+  // 29 November is day 333 of 2026 (worked out, not typed)
+  const day = Math.round((Date.UTC(2026, 10, 29) - Date.UTC(2026, 0, 1)) / 864e5) + 1;
+  $('kickl').textContent = `THE WORLD IN ONE DAY \u00b7 DAY ${day} OF 2026`;
+  $('kick').textContent = `${all.length} STORIES \u00b7 ${regionsUsed.length} REGIONS \u00b7 ${fields} FIELDS \u00b7 ${drawings} DRAWINGS \u00b7 ALL DATED 29 NOV`;
   $('date').textContent = D.date;
   $('deck').textContent = D.deck;
 
   $('nums').innerHTML = D.nums.map((n) => `<div class="num ${n.r}"><div class="v">${esc(n.v)}${n.badge ? `<i>${n.badge}</i>` : ''}</div><div class="l">${esc(n.l)}</div></div>`).join('');
 
-  $('regions').innerHTML = regionsUsed.filter((r) => r !== 'wd').map((r) => `<div class="${r}" style="flex:${counts[r] + 3}">${NAMES[r]} ${counts[r]}</div>`).join('');
+  $('regions').innerHTML = regionsUsed.map((r) => `<div class="${r}" style="flex:${counts[r] + 4}">${NAMES[r]} ${counts[r]}</div>`).join('');
 
-  $('tl').innerHTML = `<div class="k">29 NOV \u00b7 UTC</div>` + D.timeline.map((x) => `<span><b>${x[0]}</b>${esc(x[1])}</span>`).join('');
+  $('tl').innerHTML = `<div class="k">SUN 29 NOV \u00b7 UTC</div>` + D.timeline.map((x) => `<span><b>${x[0]}</b>${esc(x[1])}</span>`).join('');
 
   $('leads').innerHTML = D.leads.map((s) => `<div class="lead ${s.r}">${window.ART[s.id]()}
-      <div class="tag">${esc(s.tag)}</div><div class="st${/CLAIM/.test(s.status) ? ' claim' : ''}">${esc(s.status)}</div><div class="src">${esc(s.src)}</div>
+      <div class="tag">${esc(s.tag)}</div>${chip(s.st)}<div class="src">${esc(s.src)}</div>
       <div class="where"><span class="n ${s.r}">${s.no}</span>${esc(s.where)}</div>
       <h2>${esc(s.h)}</h2><p>${esc(s.p)}</p></div>`).join('');
 
-  $('cards').innerHTML = D.cards.map((s) => `<div class="card ${s.r}"><div class="pic">${window.ART[s.id]()}<div class="ct">${esc(s.tag)}</div><div class="cs">${esc(s.src)}</div></div>
-      <div class="w">${s.no} \u00b7 ${esc(s.where)}</div>
-      <h3>${esc(s.h)}</h3><p>${esc(s.p)}</p></div>`).join('');
+  $('cards').innerHTML = D.cards.map((s) => `<div class="card ${s.r}"><div class="pic">${window.CARDS[s.id]()}
+      <div class="ct">${esc(s.tag)}</div>${chip(s.st)}<div class="fig">${esc(s.fig)}</div></div>
+      <div class="w"><span>${s.no} \u00b7 ${esc(s.where)}</span></div>
+      <h3>${esc(s.h)}</h3><p>${esc(s.p)} <b>${esc(s.src)}</b></p></div>`).join('');
 
-  $('moreh').textContent = `ALSO ON 29 NOVEMBER \u2014 ${D.briefs.length} MORE DATED STORIES`;
+  $('moreh').innerHTML = `<span>ALSO ON SUNDAY 29 NOVEMBER</span><span>${D.briefs.length} MORE DATED STORIES \u00b7 SOURCE IN BRACKETS</span>`;
   $('briefs').innerHTML = D.briefs.map((s) => `<li><span class="n ${s.r}">${s.no}</span>${esc(s.t)} <b>(${esc(s.s)})</b></li>`).join('');
 
-  $('check').innerHTML = `<div class="t">DATE<br>CHECK</div><div class="b"><strong>Left out, not 29 Nov:</strong> ${D.check.out.map(esc).join(' \u00b7 ')}.<br><strong>Not yet happened:</strong> ${D.check.notYet.map(esc).join(' \u00b7 ')}. Iran\u2019s tanker claim and Russia\u2019s drone count are shown as claims.</div>`;
+  $('check').innerHTML = `<div class="t">DATE<br>CHECK</div><div class="b"><strong>Left out, not 29 Nov:</strong> ${D.check.out.map(esc).join(' \u00b7 ')}.<br><strong>Not yet:</strong> ${D.check.notYet.map(esc).join(' \u00b7 ')}. <strong>Claims</strong> (Iran\u2019s tankers, Russia\u2019s drone count, the coalition\u2019s targets) are marked as claims.</div>`;
+
+  $('legend').innerHTML = `<span>HOW SURE: ${chip('OFFICIAL')} an authority\u2019s own result ${chip('CONFIRMED')} several outlets ${chip('REPORTED')} one outlet ${chip('CLAIM')} one side\u2019s word, unverified</span><span>Hand-drawn SVG \u00b7 no photos \u00b7 times in UTC</span>`;
 
   // ---- locator map, equirectangular ----
-  const W = 312, H = 192, LON0 = -130, LON1 = 180, LAT0 = 74, LAT1 = -56, TOP = 14;
+  const W = 312, H = 202, LON0 = -130, LON1 = 180, LAT0 = 74, LAT1 = -56, TOP = 15;
   const px = (lon) => (lon - LON0) / (LON1 - LON0) * W;
   const py = (lat) => TOP + (LAT0 - lat) / (LAT0 - LAT1) * (H - TOP);
   let svg = '';
